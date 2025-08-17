@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getaway Splitter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styling & Animations --- */
+        :root {
+            --primary-color: #007aff;
+            --primary-hover: #0056b3;
+            --success-color: #34c759;
+            --success-hover: #2ca049;
+            --danger-color: #ff3b30;
+            --danger-hover: #d9342b;
+            --light-bg: #f8f9fa;
+            --white-bg: rgba(255, 255, 255, 0.85);
+            --border-color: #dee2e6;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --border-radius: 16px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('https://images.unsplash.com/photo-1507525428034-b723a9ce6890?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--white-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* --- Header & Logo --- */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            color: var(--primary-color);
+        }
+        
+        .header-logo svg {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 4px 6px rgba(0, 122, 255, 0.3));
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+        
+        .header p {
+            margin: 0.25rem 0 0;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* --- Form Elements --- */
+        .form-group {
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #fdfdff;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15);
+        }
+
+        /* --- Buttons --- */
+        button {
+            border: none;
+            padding: 0.9rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-add {
+            background-color: var(--success-color);
+            color: white;
+        }
+        .btn-add:hover {
+            background-color: var(--success-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 199, 89, 0.3);
+        }
+
+        .btn-remove {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 0.5rem 1rem;
+        }
+        .btn-remove:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-color), #5856d6);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+        }
+        .btn-calculate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 25px rgba(88, 86, 214, 0.4);
+        }
+
+        /* --- Toggle Switches --- */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(239, 239, 244, 0.7);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input { display: none; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider { background-color: var(--success-color); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        /* --- Dynamic Sections --- */
+        .dynamic-list .entry {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            animation: fadeIn 0.4s ease-out;
+            background: rgba(255,255,255,0.5);
+        }
+        .dynamic-list .entry.by-bed {
+             grid-template-columns: 2fr 1fr 1fr auto;
+        }
+
+        #expenses-section {
+            display: none;
+        }
+
+        /* --- Results --- */
+        #results {
+            margin-top: 2.5rem;
+            background-color: rgba(239, 239, 244, 0.7);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            animation: fadeIn 0.5s ease-out;
+        }
+        #results h2 { margin-top: 0; }
+        .result-card {
+            background: var(--white-bg);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .result-card strong { color: var(--text-dark); }
+        .result-card ul { padding-left: 20px; margin: 0.5rem 0 0; }
+        .result-card li { margin-bottom: 0.25rem; }
+        .amount-owed { color: var(--danger-color); font-weight: 600; }
+        .amount-receive { color: var(--success-color); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22ZM7 12V14H17V12H7ZM7 8V10H17V8H7ZM7 16V18H11V16H7Z"></path></svg>
+                <h1>Getaway Splitter</h1>
+            </div>
+            <p>Fairly split costs for your next group trip.</p>
+        </header>
+
+        <!-- Stay and Group Details -->
+        <div id="main-details">
+            <h2>🏠 Stay & Group Details</h2>
+            <div class="form-group">
+                <label for="stay-cost">Total Airbnb Stay Cost ($)</label>
+                <input type="number" id="stay-cost" placeholder="e.g., 2000" min="0">
+            </div>
+            <div class="form-group toggle-container">
+                <label for="bed-split-toggle" style="margin-bottom: 0; font-size: 1.1rem;">Split Stay Cost by Bed?</label>
+                <label class="switch">
+                    <input type="checkbox" id="bed-split-toggle" onchange="toggleBedSplit()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div id="families-list" class="dynamic-list"></div>
+            <button onclick="addFamily()" class="btn-add">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></svg>
+                Add Family
+            </button>
+        </div>
+
+        <!-- Expense Tracking Toggle -->
+        <div class="form-group toggle-container">
+            <label for="expense-toggle" style="margin-bottom: 0; font-size: 1.1rem;">Track Shared Expenses?</label>
+            <label class="switch">
+                <input type="checkbox" id="expense-toggle" onchange="toggleExpenseTracking()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- Shared Expenses Section (hidden by default) -->
+        <div id="expenses-section">
+            <h2>🛒 Shared Expenses</h2>
+            <div id="expenses-list" class="dynamic-list"></div>
+            <button onclick="addExpense()" class="btn-add">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></svg>
+                Add Expense
+            </button>
+        </div>
+
+        <button onclick="calculate()" class="btn-calculate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H2zm4.5 2.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm-5 3a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm-7 3a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm2 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5z"/></svg>
+            Calculate Costs
+        </button>
+
+        <!-- Results Section -->
+        <div id="results" style="display: none;">
+            <h2>📊 Results</h2>
+            <div id="results-output"></div>
+        </div>
+    </div>
+
+    <script>
+        let familyCount = 0;
+        let expenseCount = 0;
+
+        // --- UI Toggles & Dynamic Forms ---
+        function toggleExpenseTracking() {
+            const expenseSection = document.getElementById('expenses-section');
+            expenseSection.style.display = document.getElementById('expense-toggle').checked ? 'block' : 'none';
+        }
+
+        function toggleBedSplit() {
+            const isByBed = document.getElementById('bed-split-toggle').checked;
+            const familyEntries = document.querySelectorAll('#families-list .entry');
+            familyEntries.forEach(entry => {
+                const familyId = entry.id.split('-')[1];
+                entry.classList.toggle('by-bed', isByBed);
+                const bedInput = entry.querySelector(`#family-beds-${familyId}`);
+                if (bedInput) {
+                    bedInput.style.display = isByBed ? 'block' : 'none';
+                }
+            });
+        }
+
+        function addFamily() {
+            familyCount++;
+            const familyList = document.getElementById('families-list');
+            const newFamily = document.createElement('div');
+            newFamily.classList.add('entry');
+            newFamily.id = `family-${familyCount}`;
+            newFamily.innerHTML = `
+                <input type="text" placeholder="Family Name" id="family-name-${familyCount}">
+                <input type="number" placeholder="# Members" id="family-members-${familyCount}" min="1">
+                <input type="number" placeholder="# of Beds (e.g. 1.5)" id="family-beds-${familyCount}" min="0" step="0.1" style="display: none;">
+                <button class="btn-remove" onclick="removeElement('family-${familyCount}')">✕</button>
+            `;
+            familyList.appendChild(newFamily);
+            toggleBedSplit(); // Apply correct view to new family
+        }
+
+        function addExpense() {
+            expenseCount++;
+            const expenseList = document.getElementById('expenses-list');
+            const newExpense = document.createElement('div');
+            newExpense.classList.add('entry');
+            newExpense.id = `expense-${expenseCount}`;
+            newExpense.innerHTML = `
+                <input type="text" placeholder="Who Paid? (Family Name)" id="expense-payer-${expenseCount}">
+                <input type="number" placeholder="Amount ($)" id="expense-amount-${expenseCount}" min="0">
+                <button class="btn-remove" onclick="removeElement('expense-${expenseCount}')">✕</button>
+            `;
+            expenseList.appendChild(newExpense);
+        }
+
+        function removeElement(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.animation = 'fadeOut 0.3s ease-out forwards';
+            setTimeout(() => element.remove(), 300);
+        }
+        
+        // Add a fadeOut animation style
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes fadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.9); } }`;
+        document.head.appendChild(style);
+
+
+        // --- Calculation Logic ---
+        function calculate() {
+            const resultsDiv = document.getElementById('results');
+            const resultsOutput = document.getElementById('results-output');
+            resultsOutput.innerHTML = ''; // Clear previous results
+            
+            const stayCost = parseFloat(document.getElementById('stay-cost').value) || 0;
+            if (stayCost <= 0) {
+                resultsOutput.innerHTML = `<p class="amount-owed">Please enter a valid stay cost.</p>`;
+                resultsDiv.style.display = 'block';
+                return;
+            }
+
+            const families = [];
+            let totalPeople = 0;
+            let totalBeds = 0;
+            for (let i = 1; i <= familyCount; i++) {
+                const familyDiv = document.getElementById(`family-${i}`);
+                if (familyDiv) {
+                    const name = document.getElementById(`family-name-${i}`).value.trim() || `Family ${i}`;
+                    const members = parseInt(document.getElementById(`family-members-${i}`).value) || 0;
+                    const beds = parseFloat(document.getElementById(`family-beds-${i}`).value) || 0;
+                    if (members > 0) {
+                        families.push({ name, members, beds, paid: 0, owes: 0 });
+                        totalPeople += members;
+                        totalBeds += beds;
+                    }
+                }
+            }
+
+            if (totalPeople === 0) {
+                resultsOutput.innerHTML = `<p class="amount-owed">Please add at least one family with members.</p>`;
+                resultsDiv.style.display = 'block';
+                return;
+            }
+
+            const trackExpenses = document.getElementById('expense-toggle').checked;
+            const splitByBed = document.getElementById('bed-split-toggle').checked;
+
+            // --- Determine Calculation Path ---
+            if (trackExpenses && splitByBed) {
+                if (totalBeds === 0) {
+                     resultsOutput.innerHTML = `<p class="amount-owed">To split by bed, please enter the number of beds for at least one family.</p>`;
+                     resultsDiv.style.display = 'block';
+                     return;
+                }
+                calculateWithExpensesAndBeds(stayCost, families, totalPeople, totalBeds);
+            } else if (trackExpenses) {
+                calculateWithExpenses(stayCost, families, totalPeople);
+            } else if (splitByBed) {
+                if (totalBeds === 0) {
+                     resultsOutput.innerHTML = `<p class="amount-owed">To split by bed, please enter the number of beds for at least one family.</p>`;
+                     resultsDiv.style.display = 'block';
+                     return;
+                }
+                calculateByBed(stayCost, families, totalBeds);
+            } else {
+                calculateByPerson(stayCost, families, totalPeople);
+            }
+            resultsDiv.style.display = 'block';
+        }
+
+        function getPaidExpenses(families) {
+            let totalExpenses = 0;
+            for (let i = 1; i <= expenseCount; i++) {
+                const expenseDiv = document.getElementById(`expense-${i}`);
+                if (expenseDiv) {
+                    const payerName = document.getElementById(`expense-payer-${i}`).value.trim();
+                    const amount = parseFloat(document.getElementById(`expense-amount-${i}`).value) || 0;
+                    const family = families.find(f => f.name.toLowerCase() === payerName.toLowerCase());
+                    if (family) {
+                        family.paid += amount;
+                        totalExpenses += amount;
+                    }
+                }
+            }
+            return totalExpenses;
+        }
+
+        function createResultCard(title, content) {
+            return `<div class="result-card"><strong>${title}</strong><br>${content}</div>`;
+        }
+
+        function calculateByPerson(stayCost, families, totalPeople) {
+            const costPerPerson = stayCost / totalPeople;
+            let summaryHTML = createResultCard('Overall Breakdown (Per Person)', `
+                Total Stay Cost: $${stayCost.toFixed(2)}<br>
+                Total People: ${totalPeople}<br>
+                Cost Per Person: $${costPerPerson.toFixed(2)}
+            `);
+            let familyHTML = '<h3>👪 Cost Per Family</h3>';
+            families.forEach(family => {
+                const familyCost = costPerPerson * family.members;
+                familyHTML += createResultCard(`${family.name} Family (${family.members} people)`, `$${familyCost.toFixed(2)}`);
+            });
+            document.getElementById('results-output').innerHTML = summaryHTML + familyHTML;
+        }
+        
+        function calculateByBed(stayCost, families, totalBeds) {
+            const costPerBed = stayCost / totalBeds;
+            let summaryHTML = createResultCard('Overall Breakdown (Per Bed)', `
+                Total Stay Cost: $${stayCost.toFixed(2)}<br>
+                Total Beds Used: ${totalBeds}<br>
+                Cost Per Bed: $${costPerBed.toFixed(2)}
+            `);
+            let familyHTML = '<h3>👪 Cost Per Family</h3>';
+            families.forEach(family => {
+                const familyCost = costPerBed * family.beds;
+                familyHTML += createResultCard(`${family.name} Family (${family.beds} bed/s)`, `$${familyCost.toFixed(2)}`);
+            });
+            document.getElementById('results-output').innerHTML = summaryHTML + familyHTML;
+        }
+
+        function calculateWithExpenses(stayCost, families, totalPeople) {
+            const totalExpenses = getPaidExpenses(families);
+            const totalCost = stayCost + totalExpenses;
+            const costPerPerson = totalCost / totalPeople;
+            
+            let summaryHTML = createResultCard('Overall Breakdown (with Expenses)', `
+                Total Stay Cost: $${stayCost.toFixed(2)}<br>
+                Total Shared Expenses: $${totalExpenses.toFixed(2)}<br>
+                <strong>Total Combined Cost: $${totalCost.toFixed(2)}</strong><br>
+                Cost Per Person: $${costPerPerson.toFixed(2)}
+            `);
+
+            let familyHTML = '<h3>💰 Family Contributions</h3>';
+            families.forEach(family => {
+                const familyShare = costPerPerson * family.members;
+                family.owes = familyShare - family.paid;
+                
+                let balanceHTML;
+                if (family.owes > 0.01) {
+                    balanceHTML = `<li class="amount-owed">Amount Owed: $${family.owes.toFixed(2)}</li>`;
+                } else if (family.owes < -0.01) {
+                    balanceHTML = `<li class="amount-receive">Amount to Receive: $${Math.abs(family.owes).toFixed(2)}</li>`;
+                } else {
+                     balanceHTML = `<li>Settled Up!</li>`;
+                }
+
+                familyHTML += createResultCard(`${family.name} Family (${family.members} people)`, `
+                    <ul>
+                        <li>Total Share: $${familyShare.toFixed(2)}</li>
+                        <li>Already Paid: $${family.paid.toFixed(2)}</li>
+                        ${balanceHTML}
+                    </ul>
+                `);
+            });
+            document.getElementById('results-output').innerHTML = summaryHTML + familyHTML;
+        }
+
+        function calculateWithExpensesAndBeds(stayCost, families, totalPeople, totalBeds) {
+            const totalExpenses = getPaidExpenses(families);
+            const costPerBed = stayCost / totalBeds;
+            const expenseCostPerPerson = totalExpenses > 0 ? totalExpenses / totalPeople : 0;
+
+            let summaryHTML = createResultCard('Overall Breakdown (Beds & Expenses)', `
+                Total Stay Cost: $${stayCost.toFixed(2)} (split by bed)<br>
+                Total Shared Expenses: $${totalExpenses.toFixed(2)} (split by person)<br>
+                <strong>Total Combined Cost: $${(stayCost + totalExpenses).toFixed(2)}</strong>
+            `);
+
+            let familyHTML = '<h3>💰 Family Contributions</h3>';
+            families.forEach(family => {
+                const familyStayShare = costPerBed * family.beds;
+                const familyExpenseShare = expenseCostPerPerson * family.members;
+                const totalFamilyShare = familyStayShare + familyExpenseShare;
+                family.owes = totalFamilyShare - family.paid;
+
+                let balanceHTML;
+                if (family.owes > 0.01) {
+                    balanceHTML = `<li class="amount-owed">Amount Owed: $${family.owes.toFixed(2)}</li>`;
+                } else if (family.owes < -0.01) {
+                    balanceHTML = `<li class="amount-receive">Amount to Receive: $${Math.abs(family.owes).toFixed(2)}</li>`;
+                } else {
+                     balanceHTML = `<li>Settled Up!</li>`;
+                }
+
+                familyHTML += createResultCard(`${family.name} Family (${family.members} people, ${family.beds} bed/s)`, `
+                    <ul>
+                        <li>Stay Share (by bed): $${familyStayShare.toFixed(2)}</li>
+                        <li>Expense Share (by person): $${familyExpenseShare.toFixed(2)}</li>
+                        <li><strong>Total Share: $${totalFamilyShare.toFixed(2)}</strong></li>
+                        <li>Already Paid: $${family.paid.toFixed(2)}</li>
+                        ${balanceHTML}
+                    </ul>
+                `);
+            });
+            document.getElementById('results-output').innerHTML = summaryHTML + familyHTML;
+        }
+
+        // --- Initial State ---
+        window.onload = function() {
+            addFamily();
+        };
+    </script>
+</body>
+</html>
